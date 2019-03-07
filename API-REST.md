@@ -65,7 +65,7 @@ Un array de objetos donde cada uno representa una entrada de reembolsos existent
 + **`estado`**: Int (por definir)
 + **`titulo`**: String 
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 GET /reembolsos?desde=2018-09-22&hasta=2019-03-08
@@ -92,21 +92,21 @@ Respuesta:
 ]
 ```
 
-###Discusión:
+### Discusión:
 
 En caso de que la solicitud contenga el parámetro `folio` el array deberá retornar solo un objeto correspondiente a dicho reembolso, en caso de no existir coincidencias con la consulta se retorna un array vacío.
 
-##**Detalle de Reembolso**
+## **Detalle de Reembolso**
 
 ```
 GET /reembolsos/:folio
 ```
 
-###Parámetros:
+### Parámetros:
 
 + **`folio`**: String, identificador único de folio que se está solicitando
 
-###Respuesta:
+### Respuesta:
 
 Un solo objeto que representa la solicitud de reembolso identificada por el código de folio indicado. En caso de no existir para el usuario actual se debe retornar una respuesta vacía con el código de estado HTTP 404.
 
@@ -122,7 +122,7 @@ Un solo objeto que representa la solicitud de reembolso identificada por el cód
 + **`documentos`**: Array de objetos del tipo `{"nombre": "", "url": ""}`
 
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 GET /reembolsos/SV-1
@@ -154,26 +154,26 @@ Respuesta:
 }
 ```
 
-##**Solicitud de Reembolso**
+## **Solicitud de Reembolso**
 
 ```
 POST /reembolsos
 ```
 
-###Parámetros:
+### Parámetros:
 
 + **`beneficiario`**: String / Number (por definir)
 + **`tipo_prestacion`**: String / Number (por definir)
 + **`monto`**: Number
 + **`observaciones`**: String (opcional)
 
-###Respuesta:
+### Respuesta:
 
 Un solo objeto con el código de folio para la solicitud recién creada.
 
 + **`folio`**: String
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 POST /reembolsos
@@ -196,21 +196,21 @@ Respuesta:
 }
 ```
 
-##**Publicación de Documento de Reembolso**
+## **Publicación de Documento de Reembolso**
 
 ```
 PUT /reembolsos/:folio
 ```
 
-###Parámetros:
+### Parámetros:
 
 + **`folio`**: String
 
-###Respuesta:
+### Respuesta:
 
 + **`url`**: URL absoluta para el documento recién creado
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 PUT /reembolsos/SV-16
@@ -228,23 +228,23 @@ Respuesta:
 }
 ```
 
-###Discusión:
+### Discusión:
 
 Los contenidos del documento a publicar (imágen) son parte del cuerpo del request. **Es necesario definir algún mecanismo para identificar a que documento solicitado corresponde la publicación**.
 
-##**Historial de Movimientos**
+## **Historial de Movimientos**
 
 ```
 GET /movimientos
 ```
 
-###Parámetros:
+### Parámetros:
 
 + **`q`**: String, opcional
 + **`desde`**: String (`YYYY-mm-dd`), opcional
 + **`hasta`**: String (`YYYY-mm-dd`), opcional
 
-###Respuesta:
+### Respuesta:
 
 Un array de objetos donde cada uno representa una entrada de movimientos historicos existentes para el usuario actual (identificado mediante token).
 
@@ -253,7 +253,7 @@ Un array de objetos donde cada uno representa una entrada de movimientos histori
 + **`monto`**: Number
 + **`titulo`**: String 
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 GET /movmientos?q=Chile&desde=2018-09-22&hasta=2019-03-08
@@ -278,21 +278,21 @@ Respuesta:
 ]
 ```
 
-###Discusión:
+### Discusión:
 
 En caso de que la solicitud contenga el parámetro `q` este se utilizará como criterio de búsqueda en uno o más campos a definir. En caso de no existir coincidencias con la consulta se retorna un array vacío.
 
-##**Detalle de Movimiento**
+## **Detalle de Movimiento**
 
 ```
 GET /movimientos/:tid
 ```
 
-###Parámetros:
+### Parámetros:
 
 + **`tid`**: String, identificador único de la transacción que se está solicitando
 
-###Respuesta:
+### Respuesta:
 
 Un solo objeto que representa el movimiento histórico identificado por el código de transacción indicado. En caso de no existir para el usuario actual se debe retornar una respuesta vacía con el código de estado HTTP 404.
 
@@ -309,7 +309,7 @@ Un solo objeto que representa el movimiento histórico identificado por el códi
   + **`nro_cuenta`**: String
   + **`banco`**: String
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 GET /movimientos/12345
@@ -336,17 +336,17 @@ Respuesta:
 }
 ```
 
-##**Obtener Perfil**
+## **Obtener Perfil**
 
 ```
 GET /user
 ```
 
-###Parámetros:
+### Parámetros:
 
 Ninguno
 
-###Respuesta:
+### Respuesta:
 
 Retorna una representación del usuario actual identificado mediante token.
 
@@ -357,7 +357,7 @@ Retorna una representación del usuario actual identificado mediante token.
 + **`plan`**: String 
 + **`beneficiarios`**: Array de objetos del tipo `{"nombre": "", "codigo": ""}`
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 GET /user
@@ -385,23 +385,23 @@ Respuesta:
 }
 ```
 
-##**Modificar Perfil**
+## **Modificar Perfil**
 
 ```
 POST /user
 ```
 
-###Parámetros:
+### Parámetros:
 
 + **`nombre`**: String, opcional
 + **`telefono`**: String, opcional
 + **`email`**: String, opcional
 
-###Respuesta:
+### Respuesta:
 
 Ninguna.
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 POST /user
