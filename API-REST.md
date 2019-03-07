@@ -1,21 +1,21 @@
 # Endpoints No Autenticados
 
-##**Login**
+## **Login**
 
 ```
 POST /login
 ```
 
-###Parámetros:
+### Parámetros:
 
 + **`username`** - String
 + **`password`** - String
 
-###Respuesta: 
+### Respuesta: 
 
 + ** 'auth_token'** - String
 
-###Ejemplo:
+### Ejemplo:
 
 ```
 POST /login
@@ -32,30 +32,30 @@ Respuesta:
 ```
 
 
-###Discusión:
+### Discusión:
 
 En caso de login fallido (credenciales invalidas) el endpoint debiese retornar un codigo de estado HTTP 401.
 
 
-#Endpoints Autenticados
+# Endpoints Autenticados
 
 Los endpoints autenticados deben incluir en la petición el header `Authorization` cuyo valor será el contenido del campo `auth_token` devuelto por la llamada de login. Dicho token será utilizado por el backend para validar la sesión e identificar correctamente al usuario. 
 
 Todas las llamadas a endpoints autenticados en caso de no contener el header mencionado, o que presenten un token inválido o expirado, deberán enviar de vuelta una respuesta con el cuerpo en blanco y el código de estado HTTP 401.
 
-##**Seguimiento de Reembolsos**
+## **Seguimiento de Reembolsos**
 
 ```
 GET /reembolsos
 ```
 
-###Parámetros:
+### Parámetros:
 
 + **`folio`**: String, opcional
 + **`desde`**: String (`YYYY-mm-dd`), opcional
 + **`hasta`**: String (`YYYY-mm-dd`), opcional
 
-###Respuesta:
+### Respuesta:
 
 Un array de objetos donde cada uno representa una entrada de reembolsos existentes para el usuario actual (identificado mediante token).
 
