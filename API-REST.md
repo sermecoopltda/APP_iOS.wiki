@@ -1,28 +1,36 @@
+# URL Base
+
+Todos los endpoints en este documento son de carácter relativos y tendrán como base la siguiente URL:
+
+```
+https://sucursalvirtual.sermecoop.cl/PortalSermecoop/apiRest_desa/
+```
+
 # Endpoints No Autenticados
 
 ## **Login**
 
 ```
-POST /login
+POST login.php
 ```
 
 ### Parámetros:
 
-+ **`username`** - String
++ **`username`** - String, formato RUT (`12.345.678-9`)
 + **`password`** - String
 
 ### Respuesta: 
 
-+ ** 'auth_token'** - String
++ **`auth_token`** - String
 
 ### Ejemplo:
 
 ```
-POST /login
+POST https://sucursalvirtual.sermecoop.cl/PortalSermecoop/apiRest_desa/login.php
 ```
 
 ```
-{ "username": "12345678-9", "password": "pepito" }
+{ "username": "12.345.678-9", "password": "pepito" }
 ```
 
 Respuesta:
