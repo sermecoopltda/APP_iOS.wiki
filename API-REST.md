@@ -36,7 +36,7 @@ POST https://sucursalvirtual.sermecoop.cl/PortalSermecoop/apiRest_desa/login.php
 Respuesta:
 
 ```
-{ "auth_token": "z64eEmOxTxcQIwAl1Vb5saghlfGOwSMj9n0wcsFVeKDke/hXqb+sT+aPpX5nLRsvNcGZzKQBRTQr6ZGQvnvFO5beXNer9fempE0x4lFYWzdb6e2rs1QPngZteC0n+2BFNEYEh4y0A7GilnW5FANjW8Gj" }
+{ "auth_token": "55cfd0de8351eef87228c6ae5258877" }
 ```
 
 
@@ -54,7 +54,7 @@ Todas las llamadas a endpoints autenticados en caso de no contener el header men
 ## **Seguimiento de Reembolsos**
 
 ```
-GET /reembolsos
+GET reembolsos.php
 ```
 
 ### Parámetros:
@@ -76,7 +76,7 @@ Un array de objetos donde cada uno representa una entrada de reembolsos existent
 ### Ejemplo:
 
 ```
-GET /reembolsos?desde=2018-09-22&hasta=2019-03-08
+GET reembolsos?desde=2018-09-22&hasta=2019-03-08
 ```
 
 Respuesta:
@@ -107,7 +107,7 @@ En caso de que la solicitud contenga el parámetro `folio` el array deberá reto
 ## **Detalle de Reembolso**
 
 ```
-GET /reembolsos/:folio
+GET consultaDetalleReembolso.php?folio=:folio
 ```
 
 ### Parámetros:
@@ -133,7 +133,7 @@ Un solo objeto que representa la solicitud de reembolso identificada por el cód
 ### Ejemplo:
 
 ```
-GET /reembolsos/SV-1
+GET consultaDetalleReembolso.php?folio=SV-1
 ```
 
 Respuesta:
@@ -165,7 +165,7 @@ Respuesta:
 ## **Solicitud de Reembolso**
 
 ```
-POST /reembolsos
+POST nuevoReembolso.php
 ```
 
 ### Parámetros:
@@ -184,7 +184,7 @@ Un solo objeto con el código de folio para la solicitud recién creada.
 ### Ejemplo:
 
 ```
-POST /reembolsos
+POST nuevoReembolso.php
 ```
 
 ```
@@ -347,7 +347,7 @@ Respuesta:
 ## **Obtener Perfil**
 
 ```
-GET /user
+GET obtenerPerfil.php
 ```
 
 ### Parámetros:
@@ -368,7 +368,7 @@ Retorna una representación del usuario actual identificado mediante token.
 ### Ejemplo:
 
 ```
-GET /user
+GET obtenerPerfil.php
 ```
 
 Respuesta:
@@ -396,7 +396,7 @@ Respuesta:
 ## **Modificar Perfil**
 
 ```
-POST /user
+POST modificarPerfil.php
 ```
 
 ### Parámetros:
@@ -412,7 +412,7 @@ Ninguna.
 ### Ejemplo:
 
 ```
-POST /user
+POST modificarPerfil.php
 ```
 
 ```
