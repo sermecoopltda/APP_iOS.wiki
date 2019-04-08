@@ -51,6 +51,115 @@ Los endpoints autenticados deben incluir en la petición el header `Authorizatio
 
 Todas las llamadas a endpoints autenticados en caso de no contener el header mencionado, o que presenten un token inválido o expirado, deberán enviar de vuelta una respuesta con el cuerpo en blanco y el código de estado HTTP 401.
 
+## **Reglas de Prestaciones**
+
+```
+GET reglasPrestaciones.php
+```
+
+### Parámetros:
+
+Ninguno.
+
+### Respuesta:
+
+Un objeto con las reglas de negocio para las posibles prestaciones y restricciones a la que el usuario puede realizar solicitudes, dependiendo del plan de su empleador y otras decisiones logicas internas de la empresa.
+
++ **`prestaciones`**: Array de objetos con las posibles prestaciones disponibles para el usuario, tipo:
+	+ **`codigo`**: Number
+	+ **`nombre`**: String 
+	+ **`monto_max`**: Number
+	+ **`documentos`**: Array de objetos, cada uno representa un tipo de documento a adjuntar por el usuario para la prestación correspondiente:
+		+ **`codigo`**: Int
+		+ **`nombre`**: String
++ **`terminos_url`**: String, URL absoluta hacia el documento de términos y condiciones 
++ **`respolitica`**: Array de Strings con los párrafos individuales del texto a mostrar al usuario previo a iniciar el proceso de solicitud de reembolso
+
+### Ejemplo:
+
+```
+GET reglasPrestaciones.php
+```
+
+Respuesta:
+
+```
+{
+  "prestaciones": [
+    {
+      "codigo": 4,
+      "nombre": "Consulta",
+      "monto_max": 200000,
+      "documentos": [
+        {
+          "codigo": 2, 
+          "nombre": "Bono"
+        },
+        {
+          "codigo": 3,
+          "nombre": "Boleta"
+        }
+      ]
+    },
+    {
+      "codigo": 6,
+      "nombre": "Examenes",
+      "monto_max": 200000,
+      "documentos": [
+        {
+          "codigo": 2,
+          "nombre": "Bono"
+        },
+        {
+          "codigo": 3, 
+          "nombre": "Boleta"
+        }
+      ]
+    },
+    {
+      "codigo": 8,
+      "nombre": "Optica",
+      "monto_max": 200000,
+      "documentos": [
+        {
+          "codigo": 3, 
+          "nombre": "Boleta"
+        },
+        {
+          "codigo": 4,
+          "nombre": "Orden Medica"
+        }
+      ]
+    },
+    {
+      "codigo": 41,
+      "nombre": "Farmacia",
+      "monto_max": 200000,
+      "documentos": [
+        {
+          "codigo": 2,
+          "nombre": "Bono"
+        },
+        {
+          "codigo": 4, 
+          "nombre": "Orden Medica"
+        }
+      ]
+    }
+  ],
+  "terminos_url": "https://sucursalvirtual.sermecoop.cl/SucursalVirtual/Outfile/TerminosCondicionesServicioWeb_SODIMAC_2019.pdf",
+  "respolitica": [
+    "El reembolso web puede ser utilizado para prestaciones asociadas a exámenes, consultas, farmacia y óptica que haya recibido el beneficiario o alguno de los asociados a su Plan Complementario de Salud.", 
+    "El beneficiario podrá ingresar solicitudes de reembolso por consultas médicas y exámenes con un valor máximo (valor documento) de $200.000 y en el caso de Farmacia y Óptica un valor máximo de $200.000 (valor documento).", 
+    "Sólo se permite el reembolso de boletas, facturas, bonos y comprobantes de reembolso Isapres, cuya fecha de emisión sea inferior a 60 días.", 
+    "No se permitirá el reembolso de boleta(s) o factura(s) que ya hayan sido reembolsadas o respecto de las cuales ya se ha presentado una solicitud de reembolso. El documento ingresado sólo será válido una vez.", 
+    "Los reembolsos de Farmacia únicamente se procesarán por el valor de los medicamentos reflejados en la receta.", 
+    "El beneficiario contará con su reembolso dentro de los 5 días hábiles siguientes al envío de la documentación sin necesidad de trasladarse a Sucursales.", 
+    "El beneficiario podrá leer y descargar los términos y condiciones descritos aquí."
+  ]
+}
+```
+
 ## **Seguimiento de Reembolsos**
 
 ```
@@ -157,115 +266,6 @@ Respuesta:
       "nombre": "Orden Medica",
       "url": "http://host.com/ruta/hacia/orden.jpg"
     }
-  ]
-}
-```
-
-## **Reglas de Prestaciones**
-
-```
-GET reglasPrestaciones.php
-```
-
-### Parámetros:
-
-Ninguno.
-
-### Respuesta:
-
-Un objeto con las reglas de negocio para las posibles prestaciones y restricciones a la que el usuario puede realizar solicitudes, dependiendo del plan de su empleador y otras decisiones logicas internas de la empresa.
-
-+ **`prestaciones`**: Array de objetos con las posibles prestaciones disponibles para el usuario, tipo:
-	+ **`codigo`**: Number
-	+ **`nombre`**: String 
-	+ **`monto_max`**: Number
-	+ **`documentos`**: Array de objetos, cada uno representa un tipo de documento a adjuntar por el usuario para la prestación correspondiente:
-		+ **`codigo`**: Int
-		+ **`nombre`**: String
-+ **`terminos_url`**: String, URL absoluta hacia el documento de términos y condiciones 
-+ **`respolitica`**: Array de Strings con los párrafos individuales del texto a mostrar al usuario previo a iniciar el proceso de solicitud de reembolso
-
-### Ejemplo:
-
-```
-GET reglasPrestaciones.php
-```
-
-Respuesta:
-
-```
-{
-  "prestaciones": [
-    {
-      "codigo": 4,
-      "nombre": "Consulta",
-      "monto_max": 200000,
-      "documentos": [
-        {
-          "codigo": 2, 
-          "nombre": "Bono"
-        },
-        {
-          "codigo": 3,
-          "nombre": "Boleta"
-        }
-      ]
-    },
-    {
-      "codigo": 6,
-      "nombre": "Examenes",
-      "monto_max": 200000,
-      "documentos": [
-        {
-          "codigo": 2,
-          "nombre": "Bono"
-        },
-        {
-          "codigo": 3, 
-          "nombre": "Boleta"
-        }
-      ]
-    },
-    {
-      "codigo": 8,
-      "nombre": "Optica",
-      "monto_max": 200000,
-      "documentos": [
-        {
-          "codigo": 3, 
-          "nombre": "Boleta"
-        },
-        {
-          "codigo": 4,
-          "nombre": "Orden Medica"
-        }
-      ]
-    },
-    {
-      "codigo": 41,
-      "nombre": "Farmacia",
-      "monto_max": 200000,
-      "documentos": [
-        {
-          "codigo": 2,
-          "nombre": "Bono"
-        },
-        {
-          "codigo": 4, 
-          "nombre": "Orden Medica"
-        }
-      ]
-    }
-  ],
-  "terminos_url": "https://sucursalvirtual.sermecoop.cl/SucursalVirtual/Outfile/TerminosCondicionesServicioWeb_SODIMAC_2019.pdf",
-  "respolitica": [
-    "El reembolso web puede ser utilizado para prestaciones asociadas a exámenes, consultas, farmacia y óptica que haya recibido el beneficiario o alguno de los asociados a su Plan Complementario de Salud.", 
-    "El beneficiario podrá ingresar solicitudes de reembolso por consultas médicas y exámenes con un valor máximo (valor documento) de $200.000 y en el caso de Farmacia y Óptica un valor máximo de $200.000 (valor documento).", 
-    "Sólo se permite el reembolso de boletas, facturas, bonos y comprobantes de reembolso Isapres, cuya fecha de emisión sea inferior a 60 días.", 
-    "No se permitirá el reembolso de boleta(s) o factura(s) que ya hayan sido reembolsadas o respecto de las cuales ya se ha presentado una solicitud de reembolso. El documento ingresado sólo será válido una vez.", 
-    "Los reembolsos de Farmacia únicamente se procesarán por el valor de los medicamentos reflejados en la receta.", 
-    "El beneficiario contará con su reembolso dentro de los 5 días hábiles siguientes al envío de la documentación sin necesidad de trasladarse a Sucursales.", 
-    "El beneficiario podrá leer y descargar los términos y condiciones descritos aquí."
   ]
 }
 ```
