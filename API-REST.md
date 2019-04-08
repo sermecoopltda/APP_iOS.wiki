@@ -30,7 +30,7 @@ POST https://sucursalvirtual.sermecoop.cl/PortalSermecoop/apiRest_desa/login.php
 ```
 
 ```
-{ "username": "12.345.678-9", "password": "pepito" }
+{ "username": "13.368.359-3", "password": "leonardo" }
 ```
 
 Respuesta:
@@ -102,7 +102,7 @@ Respuesta:
 
 ### Discusión:
 
-En caso de que la solicitud contenga el parámetro `folio` el array deberá retornar solo un objeto correspondiente a dicho reembolso, en caso de no existir coincidencias con la consulta se retorna un array vacío.
+La llamada requiere especificar ya sea un rango de fechas o un folio específico. En caso de que la solicitud contenga el parámetro `folio` el array deberá retornar solo un objeto correspondiente a dicho reembolso, en caso de no existir coincidencias con la consulta se retorna un array vacío.
 
 ## **Detalle de Reembolso**
 
@@ -128,7 +128,6 @@ Un solo objeto que representa la solicitud de reembolso identificada por el cód
 + **`tipo_prestacion`**: String
 + **`observaciones`**: String, opcional
 + **`documentos`**: Array de objetos del tipo `{"nombre": "", "url": ""}`
-
 
 ### Ejemplo:
 
@@ -162,6 +161,115 @@ Respuesta:
 }
 ```
 
+## **Reglas de Prestaciones**
+
+```
+GET reglasPrestaciones.php
+```
+
+### Parámetros:
+
+Ninguno.
+
+### Respuesta:
+
+Un objeto con las reglas de negocio para las posibles prestaciones y restricciones a la que el usuario puede realizar solicitudes, dependiendo del plan de su empleador y otras decisiones logicas internas de la empresa.
+
++ **`prestaciones`**: Array de objetos con las posibles prestaciones disponibles para el usuario, tipo:
+	+ **`codigo`**: Number
+	+ **`nombre`**: String 
+	+ **`monto_max`**: Number
+	+ **`documentos`**: Array de objetos, cada uno representa un tipo de documento a adjuntar por el usuario para la prestación correspondiente:
+		+ **`codigo`**: Int
+		+ **`nombre`**: String
++ **`terminos_url`**: String, URL absoluta hacia el documento de términos y condiciones 
++ **`respolitica`**: Array de Strings con los párrafos individuales del texto a mostrar al usuario previo a iniciar el proceso de solicitud de reembolso
+
+### Ejemplo:
+
+```
+GET reglasPrestaciones.php
+```
+
+Respuesta:
+
+```
+{
+  "prestaciones": [
+    {
+      "codigo": 4,
+      "nombre": "Consulta",
+      "monto_max": 200000,
+      "documentos": [
+        {
+          "codigo": 2, 
+          "nombre": "Bono"
+        },
+        {
+          "codigo": 3,
+          "nombre": "Boleta"
+        }
+      ]
+    },
+    {
+      "codigo": 6,
+      "nombre": "Examenes",
+      "monto_max": 200000,
+      "documentos": [
+        {
+          "codigo": 2,
+          "nombre": "Bono"
+        },
+        {
+          "codigo": 3, 
+          "nombre": "Boleta"
+        }
+      ]
+    },
+    {
+      "codigo": 8,
+      "nombre": "Optica",
+      "monto_max": 200000,
+      "documentos": [
+        {
+          "codigo": 3, 
+          "nombre": "Boleta"
+        },
+        {
+          "codigo": 4,
+          "nombre": "Orden Medica"
+        }
+      ]
+    },
+    {
+      "codigo": 41,
+      "nombre": "Farmacia",
+      "monto_max": 200000,
+      "documentos": [
+        {
+          "codigo": 2,
+          "nombre": "Bono"
+        },
+        {
+          "codigo": 4, 
+          "nombre": "Orden Medica"
+        }
+      ]
+    }
+  ],
+  "terminos_url": "https://sucursalvirtual.sermecoop.cl/SucursalVirtual/Outfile/TerminosCondicionesServicioWeb_SODIMAC_2019.pdf",
+  "respolitica": [
+    "El reembolso web puede ser utilizado para prestaciones asociadas a exámenes, consultas, farmacia y óptica que haya recibido el beneficiario o alguno de los asociados a su Plan Complementario de Salud.", 
+    "El beneficiario podrá ingresar solicitudes de reembolso por consultas médicas y exámenes con un valor máximo (valor documento) de $200.000 y en el caso de Farmacia y Óptica un valor máximo de $200.000 (valor documento).", 
+    "Sólo se permite el reembolso de boletas, facturas, bonos y comprobantes de reembolso Isapres, cuya fecha de emisión sea inferior a 60 días.", 
+    "No se permitirá el reembolso de boleta(s) o factura(s) que ya hayan sido reembolsadas o respecto de las cuales ya se ha presentado una solicitud de reembolso. El documento ingresado sólo será válido una vez.", 
+    "Los reembolsos de Farmacia únicamente se procesarán por el valor de los medicamentos reflejados en la receta.", 
+    "El beneficiario contará con su reembolso dentro de los 5 días hábiles siguientes al envío de la documentación sin necesidad de trasladarse a Sucursales.", 
+    "El beneficiario podrá leer y descargar los términos y condiciones descritos aquí."
+  ]
+}
+```
+
 ## **Solicitud de Reembolso**
 
 ```
@@ -171,7 +279,7 @@ POST nuevoReembolso.php
 ### Parámetros:
 
 + **`beneficiario`**: String / Number (por definir)
-+ **`tipo_prestacion`**: String / Number (por definir)
++ **`tipo_prestacion`**: Number (obtenido desde endpoint Reglas de Prestación)
 + **`monto`**: Number
 + **`observaciones`**: String (opcional)
 
@@ -207,12 +315,17 @@ Respuesta:
 ## **Publicación de Documento de Reembolso**
 
 ```
-PUT /reembolsos/:folio
+PUT upload.php
 ```
+
+### Headers:
+
++ **`folio`**: String
++ **`tipoDoc`**: Int
 
 ### Parámetros:
 
-+ **`folio`**: String
+Ninguno.
 
 ### Respuesta:
 
@@ -221,7 +334,7 @@ PUT /reembolsos/:folio
 ### Ejemplo:
 
 ```
-PUT /reembolsos/SV-16
+PUT upload.php
 ```
 
 ```
@@ -238,7 +351,8 @@ Respuesta:
 
 ### Discusión:
 
-Los contenidos del documento a publicar (imágen) son parte del cuerpo del request. **Es necesario definir algún mecanismo para identificar a que documento solicitado corresponde la publicación**.
+Los contenidos del documento a publicar (imágen) son parte del cuerpo del request. Los parámetros que se envían via headers son obligatorios: `folio` corresponde al código de folio de la solicitud para la cual se está publicando el documento, mientras que `tipoDoc` representa el código del tipo de documento previamente obtenido a través de las reglas de prestaciones.
+
 
 ## **Historial de Movimientos**
 
